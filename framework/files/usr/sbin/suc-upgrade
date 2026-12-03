@@ -68,7 +68,8 @@ function isEqualVersion() {
         esac
     fi
 
-    if isEqualVersion; then
+    # The running OS version does not tell us whether recovery is up to date.
+    if [ "$UPGRADE_RECOVERY_ONLY" != "true" ] && isEqualVersion; then
         echo "Upgrade already done with release:"
         cat ${HOST_DIR}${RELEASE_FILE}
 
