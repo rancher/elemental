@@ -46,13 +46,10 @@ filterTests(['main', 'upgrade'], () => {
     qase(13,
       it('Install Elemental plugin', () => {
         let cardSelector = '';
-        let cardName = '';
         if (isUIVersion('stable')) {
           cardSelector = 'data-testid="item-card-cluster/rancher-ui-plugin-charts/elemental"';
-          cardName = 'SUSE OS Management';
         } else {
           cardSelector = 'data-testid="item-card-cluster/elemental-ui/elemental"';
-          cardName = 'elemental';
         }
         // Workaround for this bug https://github.com/rancher/rancher/issues/57809
         if (isRancherManagerVersion('2.15') || isRancherManagerVersion('2.16')) {
@@ -71,7 +68,7 @@ filterTests(['main', 'upgrade'], () => {
         // eslint-disable-next-line cypress/no-unnecessary-waiting
         isRancherManagerVersion('2.16') ? cy.wait(120000) : cy.wait(60000)
         cy.reload();
-        cy.contains(cardName);
+        cy.contains('SUSE OS Management');
         cy.get(`[${cardSelector}]`).within(() => {
           cy.get('[data-testid="rc-item-card-action"]')
           .click();
@@ -85,7 +82,7 @@ filterTests(['main', 'upgrade'], () => {
         cy.getBySel('btn-installed')
           .click();
         cy.getBySel('item-card-header-title')
-          .should('contain', cardName);
+          .should('contain', 'SUSE OS Management');
       })
     );
 
