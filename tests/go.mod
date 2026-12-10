@@ -5,7 +5,7 @@ go 1.26.10
 replace go.qase.io/client => github.com/rancher/qase-go/client v0.0.0-20231114201952-65195ec001fa
 
 require (
-	github.com/onsi/ginkgo/v2 v2.34.0
+	github.com/onsi/ginkgo/v2 v2.35.0
 	github.com/onsi/gomega v1.44.0
 	github.com/rancher-sandbox/ele-testhelpers v0.0.0-20261111111335-a6761601fcd7
 	github.com/rancher-sandbox/qase-ginkgo v1.0.2
