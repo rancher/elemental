@@ -66,7 +66,11 @@ filterTests(['main', 'upgrade'], () => {
           .click();
         // Workaround for this bug https://github.com/rancher/rancher/issues/58504
         // eslint-disable-next-line cypress/no-unnecessary-waiting
-        isRancherManagerVersion('2.16') ? cy.wait(120000) : cy.wait(60000)
+        if (isRancherManagerVersion('2.16') || isRancherManagerVersion('2.15')) {
+          cy.wait(120000)
+        } else {
+          cy.wait(60000)
+        }
         cy.reload();
         cy.contains('SUSE OS Management');
         cy.get(`[${cardSelector}]`).within(() => {
